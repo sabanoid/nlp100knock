@@ -13,6 +13,14 @@ def sentences() -> str:
     """
     return text
 
+# t.surface 表層形（文章中のそのままの表記）
+# t.part_of_speech 品詞（大分類～再分類のカンマ区切り）
+# t.infl_type 活用型
+# t.infl_form 活用形
+# t.base_form 原形（基本形）
+# t.reading 読み
+# t.phonetic 発音
+
 if __name__ == "__main__":
     t = Tokenizer()
     text = sentences()

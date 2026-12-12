@@ -4,6 +4,7 @@ from janome.tokenizer import Tokenizer
 t = Tokenizer()
 text = sentences()
 
+# t.tokenize(text) でトークンを1つずつ順番に取り出し、list(...) でリストに変換
 tokens = list(t.tokenize(text))
 
 # tri-gram tukuru
