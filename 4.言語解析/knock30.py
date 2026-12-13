@@ -11,7 +11,12 @@ def sentences() -> str:
     笛を吹き、羊と遊んで暮して来た。
     けれども邪悪に対しては、人一倍に敏感であった。
     """
-    return text
+        
+    # text に対し splitline() で1行ずつ分割
+    # strip() でインデント（空白）を除去して一つの文字列に繋ぎ直す
+    clean_text = "".join(line.strip() for line in text.splitlines())
+    
+    return clean_text
 
 # t.surface 表層形（文章中のそのままの表記）
 # t.part_of_speech 品詞（大分類～再分類のカンマ区切り）

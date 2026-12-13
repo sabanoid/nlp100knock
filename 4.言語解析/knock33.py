@@ -1,12 +1,9 @@
 import spacy
 import ginza
-import pandas as pd
 from knock30 import sentences
 
 nlp = spacy.load("ja_ginza")
-# sentence() に対し splitline() で1行ずつ分割
-# strip() でインデント（空白）を除去して一つの文字列に繋ぎ直す
-text = "".join(line.strip() for line in sentences().splitlines())
+text = sentences()
 # テキストを解析、文・文節・トークン・係り受け情報をすべて持った Doc オブジェクトを生成
 doc = nlp(text)
 
@@ -30,7 +27,14 @@ for sent in doc.sents:
 # 5, head_tokenが含まれる文節全体を取得
 
 
-# df = []
-# pd.set_option("display.unicode.east_asian_width", True)
-# df = pd.DataFrame(dependency, columns=["係り", "受け"])
-# print(df)
+###############################################
+# トークン属性 (token.○○)
+# .text     表層形（文章中のそのままの表記）
+# .lemma_   原形・基本形（Janome の base_form 相当）
+# .pos_	    品詞（Universal Dependencies の大分類）
+# .tag_	    詳細な日本語品詞（Sudachi/UniDic 形式）
+# .dep_	    係り受け関係ラベル
+# .head	    係り先のトークン（Token オブジェクト）
+# .children	自分に係ってくるトークン一覧
+# .ent_type_	固有表現ラベル（人名・地名など）
+# .i	    文書先頭からのトークン番号（0始まり）
